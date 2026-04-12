@@ -70,11 +70,17 @@ export default function DealDetailModal({ deal, isOpen, onClose }: DealDetailMod
             className="fixed inset-0 bg-background/60 backdrop-blur-xl z-[100]"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 40 }}
-            className="fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[800px] md:max-h-[90vh] bg-card border border-border/50 rounded-[3rem] shadow-[0_64px_128px_-16px_rgba(0,0,0,0.5)] z-[110] overflow-hidden flex flex-col"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[110] flex items-center justify-center p-4 md:p-10 pointer-events-none"
           >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 40 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 40 }}
+              className="w-full max-w-[900px] max-h-[90vh] bg-card border border-border/50 rounded-[3rem] shadow-[0_64px_128px_-16px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col pointer-events-auto relative"
+            >
             {/* Header */}
             <div className="p-10 pb-0 flex justify-between items-start">
               <div>
@@ -190,6 +196,7 @@ export default function DealDetailModal({ deal, isOpen, onClose }: DealDetailMod
                </button>
             </div>
           </motion.div>
+        </motion.div>
         </>
       )}
     </AnimatePresence>
