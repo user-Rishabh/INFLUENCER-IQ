@@ -21,7 +21,7 @@ import {
   CartesianGrid
 } from 'recharts';
 import { getDeals, computeHealthScore } from '@/lib/supabase/actions';
-import { Deal, Channel } from '@/lib/types';
+import { Deal } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { format, addMonths } from 'date-fns';
 import { useChannel } from '@/lib/context/ChannelContext';
