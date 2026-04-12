@@ -1,17 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Plus, 
-  IndianRupee, 
-  ChevronDown, 
-  X, 
   AlertTriangle, 
   CheckCircle2, 
-  Zap,
-  Star,
-  Search,
   Layout
 } from 'lucide-react';
 import { getDeals, computeHealthScore } from '@/lib/supabase/actions';

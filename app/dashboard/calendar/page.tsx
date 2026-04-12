@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ChevronLeft, 
   ChevronRight, 
-  Info,
   Calendar as CalendarIcon,
   Search
 } from 'lucide-react';
@@ -19,8 +18,7 @@ import {
   endOfWeek, 
   isSameMonth, 
   isSameDay, 
-  addDays, 
-  differenceInDays 
+  addDays
 } from 'date-fns';
 import { getDeals } from '@/lib/supabase/actions';
 import { Deal } from '@/lib/types';

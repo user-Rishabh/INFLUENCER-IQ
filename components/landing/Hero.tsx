@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ChevronDown, Zap, Shield, BarChart3, Star } from 'lucide-react';
+import { Zap, Shield, BarChart3, Star } from 'lucide-react';
 
 export function Hero() {
   return (

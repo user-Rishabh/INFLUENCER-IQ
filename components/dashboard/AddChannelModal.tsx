@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Loader2, Play, Camera, Bird, Star, type LucideIcon } from 'lucide-react';
+import { X, Loader2, Star } from 'lucide-react';
 import { createChannel } from '@/lib/supabase/actions';
 import { cn } from '@/lib/utils';
 
@@ -80,7 +80,7 @@ export default function AddChannelModal({ isOpen, onClose, onSuccess }: AddChann
                 <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/60 mb-3">Vertical / Platform</label>
                 <select 
                   value={formData.platform}
-                  onChange={e => setFormData(prev => ({ ...prev, platform: e.target.value as any }))}
+                  onChange={e => setFormData(prev => ({ ...prev, platform: e.target.value as 'youtube' | 'instagram' | 'twitter' }))}
                   className="w-full px-6 py-4 bg-muted/40 border border-border/50 rounded-2xl text-foreground focus:outline-none focus:border-[#6366f1] transition-all appearance-none [color-scheme:dark] font-bold"
                 >
                   <option value="youtube">YouTube Executive</option>

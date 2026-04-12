@@ -9,7 +9,6 @@ import {
   Loader2, 
   ShieldAlert,
   Mail,
-  Zap,
   Globe
 } from 'lucide-react';
 import { getChannels, signOut, deleteChannel } from '@/lib/supabase/actions';

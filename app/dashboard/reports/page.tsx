@@ -9,8 +9,7 @@ import {
   Globe,
   Activity,
   Award,
-  Search,
-  PieChart as PieIcon
+  Search
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -21,7 +20,7 @@ import {
   ResponsiveContainer,
   CartesianGrid
 } from 'recharts';
-import { getDeals, getChannels, computeHealthScore } from '@/lib/supabase/actions';
+import { getDeals, computeHealthScore } from '@/lib/supabase/actions';
 import { Deal, Channel } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { format, addMonths } from 'date-fns';
@@ -30,15 +29,13 @@ import { useChannel } from '@/lib/context/ChannelContext';
 export default function ReportsPage() {
   const { selectedChannel } = useChannel();
   const [deals, setDeals] = useState<Deal[]>([]);
-  const [channels, setChannels] = useState<Channel[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function fetchData() {
       try {
-        const [d, c] = await Promise.all([getDeals(), getChannels()]);
+        const d = await getDeals();
         setDeals(d);
-        setChannels(c);
       } catch (err) {
         console.error(err);
       } finally {
