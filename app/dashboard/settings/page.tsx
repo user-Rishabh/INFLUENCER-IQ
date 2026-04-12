@@ -8,7 +8,9 @@ import {
   LogOut, 
   Loader2, 
   ShieldAlert,
-  Mail
+  Mail,
+  Zap,
+  Globe
 } from 'lucide-react';
 import { getChannels, signOut, deleteChannel } from '@/lib/supabase/actions';
 import { Channel } from '@/lib/types';
@@ -82,39 +84,52 @@ export default function SettingsPage() {
     }
   };
 
-  if (isLoading) return <div className="p-8 animate-pulse space-y-8"><div className="h-64 bg-white/5 rounded-3xl"/><div className="h-64 bg-white/5 rounded-3xl"/></div>;
+  if (isLoading) return (
+    <div className="max-w-4xl space-y-12 animate-pulse pb-20">
+      <div className="h-20 w-1/3 bg-muted/20 rounded-3xl" />
+      <div className="h-64 bg-muted/10 rounded-[2.5rem]" />
+      <div className="h-64 bg-muted/10 rounded-[2.5rem]" />
+    </div>
+  );
 
   return (
-    <div className="max-w-4xl space-y-12">
+    <div className="max-w-4xl space-y-12 pb-24 px-4 overflow-x-hidden">
       <div>
-        <h1 className="text-4xl font-serif font-black mb-2">Settings</h1>
-        <p className="text-white/40">Manage your profile, notifications and connected platforms.</p>
+        <h1 className="text-4xl font-serif font-black text-foreground mb-3 tracking-tight">System Configuration</h1>
+        <p className="text-muted-foreground/60 font-medium max-w-lg uppercase text-[10px] font-black tracking-[0.2em] mb-1">Manage your executive profile and protocol settings.</p>
       </div>
 
       {/* PROFILE SECTION */}
-      <section className="p-8 bg-zinc-900 border border-white/5 rounded-[2.5rem] space-y-8">
-        <div className="flex items-center gap-3 text-gold">
-          <User className="h-5 w-5" />
-          <h3 className="text-xl font-serif font-bold text-white">Profile Settings</h3>
+      <section className="p-10 bg-card border border-border rounded-[3rem] shadow-2xl backdrop-blur-3xl space-y-10 group relative overflow-hidden">
+        <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+          <User className="h-24 w-24" />
+        </div>
+        
+        <div className="flex items-center gap-4 text-primary">
+          <div className="p-2 bg-primary/10 rounded-xl">
+             <User className="h-5 w-5" />
+          </div>
+          <h3 className="text-2xl font-serif font-black text-foreground tracking-tight">Identity Intelligence</h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <label className="block text-[10px] font-black uppercase tracking-widest text-white/30 mb-2">Display Name</label>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="space-y-3">
+            <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/40 px-1">Display Descriptor</label>
             <input 
               type="text" 
               value={userName} 
               onChange={e => setUserName(e.target.value)}
-              className="w-full px-5 py-4 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-gold transition-colors"
+              className="w-full px-6 py-4 bg-muted/30 border border-border/50 rounded-2xl text-foreground focus:outline-none focus:border-primary transition-all font-bold placeholder:text-muted-foreground/20"
+              placeholder="Your Name"
             />
           </div>
-          <div>
-            <label className="block text-[10px] font-black uppercase tracking-widest text-white/30 mb-2">Email address</label>
+          <div className="space-y-3">
+            <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/40 px-1">Mail Endpoint</label>
             <input 
               type="text" 
               value={user?.email || ''} 
               disabled
-              className="w-full px-5 py-4 bg-white/5 border border-white/10 rounded-xl text-white/40 cursor-not-allowed"
+              className="w-full px-6 py-4 bg-muted/10 border border-border/20 rounded-2xl text-muted-foreground/40 cursor-not-allowed font-bold"
             />
           </div>
         </div>
@@ -122,81 +137,89 @@ export default function SettingsPage() {
         <button 
           onClick={handleUpdateProfile}
           disabled={isSaving}
-          className="px-8 py-3 bg-white text-luxury-black font-black rounded-xl hover:bg-gold transition-all disabled:opacity-50"
+          className="px-10 py-4 bg-primary text-primary-foreground font-black uppercase tracking-[0.2em] text-[10px] rounded-2xl hover:opacity-90 transition-all shadow-xl shadow-primary/20 disabled:opacity-50 active:scale-95"
         >
-          {isSaving ? 'SAVING...' : 'SAVE CHANGES'}
+          {isSaving ? 'Synchronizing...' : 'Update Identity'}
         </button>
       </section>
 
       {/* NOTIFICATIONS */}
-      <section className="p-8 bg-zinc-900 border border-white/5 rounded-[2.5rem] space-y-8">
-        <div className="flex items-center gap-3 text-gold">
-          <Bell className="h-5 w-5" />
-          <h3 className="text-xl font-serif font-bold text-white">Email Notifications</h3>
+      <section className="p-10 bg-card border border-border rounded-[3rem] shadow-2xl backdrop-blur-3xl space-y-10 group relative overflow-hidden">
+        <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+          <Globe className="h-24 w-24" />
         </div>
 
-        <div className="flex items-center justify-between p-6 bg-white/5 border border-white/5 rounded-2xl">
+        <div className="flex items-center gap-4 text-primary">
+          <div className="p-2 bg-primary/10 rounded-xl">
+             <Bell className="h-5 w-5" />
+          </div>
+          <h3 className="text-2xl font-serif font-black text-foreground tracking-tight">Notification Protocols</h3>
+        </div>
+
+        <div className="flex items-center justify-between p-8 bg-muted/20 border border-border/40 rounded-[2rem] transition-all hover:border-primary/20">
           <div>
-            <p className="font-bold text-white mb-1">Enable deadline reminders</p>
-            <p className="text-xs text-white/40">You&apos;ll receive an email 3 days before each deal deadline.</p>
+            <p className="font-serif font-black text-xl text-foreground mb-1">Autonomous Deal Reminders</p>
+            <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Reminders trigger automatically 72 hours before deadlines.</p>
           </div>
           <button 
             onClick={() => setReminderEnabled(!reminderEnabled)}
             className={cn(
-              "w-12 h-6 rounded-full transition-all relative",
-              reminderEnabled ? "bg-gold" : "bg-white/10"
+              "w-14 h-7 rounded-full transition-all relative",
+              reminderEnabled ? "bg-primary shadow-[0_0_15px_rgba(197,160,89,0.3)]" : "bg-muted-foreground/20"
             )}
           >
             <div className={cn(
-              "absolute top-1 w-4 h-4 bg-white rounded-full transition-all",
-              reminderEnabled ? "left-7" : "left-1"
+              "absolute top-1 w-5 h-5 bg-white rounded-full transition-all shadow-md",
+              reminderEnabled ? "left-8" : "left-1"
             )} />
           </button>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between p-6 border border-dashed border-white/10 rounded-2xl">
+        <div className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between p-8 border border-dashed border-border rounded-[2rem] bg-background/40">
             <div>
-               <p className="text-sm font-bold text-white/60">Test your email configuration</p>
-               <p className="text-[10px] text-white/20 uppercase tracking-widest">Sent to: {user?.email}</p>
+               <p className="text-xs font-black uppercase tracking-widest text-foreground/60 mb-1">Verify Email Infrastructure</p>
+               <p className="text-[10px] text-muted-foreground/30 font-black uppercase tracking-widest leading-loose">The background worker runs autonomouslyEvery 24h. Use this for manual validation.</p>
             </div>
             <button 
                 onClick={handleSendTestReminder}
                 disabled={isSendingTest}
-                className="flex items-center gap-2 px-6 py-2 bg-white/5 hover:bg-white/10 text-xs font-black rounded-full transition-all"
+                className="flex items-center gap-3 px-8 py-3 bg-primary/20 hover:bg-primary/30 text-primary font-black uppercase tracking-widest text-[9px] rounded-xl transition-all shadow-sm border border-primary/20 active:scale-95"
             >
                 {isSendingTest ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
-                SEND TEST REMINDER
+                Execute Validation Call
             </button>
         </div>
       </section>
 
       {/* CONNECTED CHANNELS */}
-      <section className="p-8 bg-zinc-900 border border-white/5 rounded-[2.5rem] space-y-8">
+      <section className="p-10 bg-card border border-border rounded-[3rem] shadow-2xl backdrop-blur-3xl space-y-10 group relative overflow-hidden">
         <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3 text-gold">
-                <ShieldAlert className="h-5 w-5" />
-                <h3 className="text-xl font-serif font-bold text-white">Connected Channels</h3>
+            <div className="flex items-center gap-4 text-primary">
+                <div className="p-2 bg-primary/10 rounded-xl">
+                  <ShieldAlert className="h-5 w-5" />
+                </div>
+                <h3 className="text-2xl font-serif font-black text-foreground tracking-tight">Market Identity Presence</h3>
             </div>
-            <button className="text-[10px] font-black uppercase tracking-widest text-gold hover:underline">Add New</button>
+            <button className="text-[10px] font-black uppercase tracking-[0.3em] text-primary hover:underline underline-offset-8 transition-all">Expand Presence</button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-2">
             {channels.map(ch => (
-                <div key={ch.id} className="p-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-between group">
-                    <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl flex items-center justify-center font-black" style={{ backgroundColor: ch.color }}>{ch.name.charAt(0)}</div>
+                <div key={ch.id} className="p-6 bg-muted/20 border border-border/40 rounded-3xl flex items-center justify-between group/item hover:border-primary/40 transition-all duration-300">
+                    <div className="flex items-center gap-5">
+                        <div className="w-12 h-12 rounded-2xl flex items-center justify-center font-black shadow-lg text-primary" style={{ backgroundColor: `${ch.color}15`, border: `1px solid ${ch.color}30` }}>{ch.name.charAt(0)}</div>
                         <div>
-                            <p className="text-sm font-bold text-white">{ch.name}</p>
-                            <p className="text-[10px] text-white/40 uppercase tracking-widest">{ch.platform} • {ch.handle}</p>
+                            <p className="text-lg font-serif font-black text-foreground tracking-tight">{ch.name}</p>
+                            <p className="text-[9px] text-muted-foreground/40 font-bold uppercase tracking-widest mt-0.5">{ch.platform}</p>
                         </div>
                     </div>
                     <button 
                          onClick={() => {
-                             if(confirm('Delete channel?')) {
+                             if(confirm('Terminate this market identity?')) {
                                  deleteChannel(ch.id).then(() => setChannels(channels.filter(c => c.id !== ch.id)));
                              }
                          }}
-                         className="p-2 text-white/10 hover:text-red-500 transition-colors"
+                         className="p-3 text-muted-foreground/10 group-hover/item:text-red-500/60 transition-colors hover:bg-red-500/5 rounded-xl"
                     >
                         <Trash2 className="h-4 w-4" />
                     </button>
@@ -206,28 +229,34 @@ export default function SettingsPage() {
       </section>
 
       {/* DANGER ZONE */}
-      <section className="p-8 bg-red-500/5 border border-red-500/10 rounded-[2.5rem] space-y-8">
-        <div className="flex items-center gap-3 text-red-500">
-          <ShieldAlert className="h-5 w-5" />
-          <h3 className="text-xl font-serif font-bold">Danger Zone</h3>
+      <section className="p-10 bg-red-500/5 border border-red-500/10 rounded-[3rem] space-y-10 relative overflow-hidden">
+        <div className="flex items-center gap-4 text-red-500">
+           <div className="p-2 bg-red-500/10 rounded-xl">
+            <ShieldAlert className="h-5 w-5" />
+          </div>
+          <h3 className="text-2xl font-serif font-black tracking-tight">Critical Security Tier</h3>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <button 
                 onClick={handleDeleteAllDeals}
-                className="flex-1 p-6 bg-red-500/10 border border-red-500/20 rounded-2xl hover:bg-red-500/20 transition-all text-left"
+                className="group p-8 bg-card border border-red-500/10 rounded-[2.5rem] hover:border-red-500/40 hover:bg-red-500/[0.03] transition-all text-left shadow-sm"
             >
-                <Trash2 className="h-6 w-6 text-red-500 mb-2" />
-                <p className="font-bold text-red-500 mb-1">Delete all deals</p>
-                <p className="text-xs text-red-500/60">Permanently wipe your pipeline. This cannot be undone.</p>
+                <div className="p-3 bg-red-500/10 w-fit rounded-2xl mb-6 group-hover:scale-110 transition-transform">
+                  <Trash2 className="h-6 w-6 text-red-500" />
+                </div>
+                <p className="font-serif font-black text-2xl text-red-500 mb-2 tracking-tight">Purge All Intelligence</p>
+                <p className="text-[10px] font-black uppercase text-red-500/40 tracking-widest leading-relaxed">Irrecoverable wipe of all pipeline data and historical performance metrics.</p>
             </button>
             <button 
                 onClick={() => signOut().then(() => window.location.href = '/login')}
-                className="flex-1 p-6 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all text-left group"
+                className="group p-8 bg-card border border-border rounded-[2.5rem] hover:bg-muted/50 transition-all text-left shadow-sm"
             >
-                <LogOut className="h-6 w-6 text-white/20 group-hover:text-white transition-all mb-2" />
-                <p className="font-bold text-white mb-1">Sign out of InfluencerIQ</p>
-                <p className="text-xs text-white/40">Securely end your current session.</p>
+                <div className="p-3 bg-muted w-fit rounded-2xl mb-6 group-hover:scale-110 transition-transform">
+                  <LogOut className="h-6 w-6 text-muted-foreground" />
+                </div>
+                <p className="font-serif font-black text-2xl text-foreground mb-2 tracking-tight">Terminate Current Node</p>
+                <p className="text-[10px] font-black uppercase text-muted-foreground/40 tracking-widest leading-relaxed">Securely authorize session closure and end the current executive connection.</p>
             </button>
         </div>
       </section>

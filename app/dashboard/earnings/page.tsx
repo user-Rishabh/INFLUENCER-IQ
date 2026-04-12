@@ -103,6 +103,26 @@ export default function EarningsPage() {
     </div>
   );
 
+  const handleExport = () => {
+    const headers = ['Entity', 'Activation Volume', 'LTV Valuation'];
+    const csvData = brandSummary.map(b => [
+      b.name,
+      `${b.count} Campaigns`,
+      `₹${(b.value / 1000).toFixed(1)}k`
+    ]);
+    
+    const csvContent = [headers, ...csvData].map(e => e.join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    link.setAttribute("href", url);
+    link.setAttribute("download", `InfluencerIQ_Fiscal_Export_${format(new Date(), 'yyyyMMdd')}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="space-y-12 pb-24 px-4 overflow-x-hidden">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
@@ -113,7 +133,11 @@ export default function EarningsPage() {
            </div>
           <h1 className="text-5xl font-serif font-black text-foreground tracking-tight leading-tight">Financial<br />Performance</h1>
         </div>
-        <button className="group flex items-center gap-3 px-8 py-4 bg-card border border-border rounded-2xl hover:bg-muted transition-all text-[11px] font-black uppercase tracking-widest shadow-xl active:scale-95">
+        <button 
+          onClick={handleExport}
+          className="group flex items-center gap-3 px-8 py-4 bg-card border border-border rounded-2xl hover:bg-muted transition-all text-[11px] font-black uppercase tracking-widest shadow-xl active:scale-95"
+        >
+          <div className="absolute inset-0 bg-white/5 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 pointer-events-none" />
           <Download className="h-4 w-4 group-hover:translate-y-0.5 transition-transform" />
           Fiscal Export
         </button>

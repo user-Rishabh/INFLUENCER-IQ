@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { createClient } from '@supabase/supabase-js';
+import { differenceInDays } from 'date-fns';
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -84,10 +85,13 @@ export async function POST(req: Request) {
       </html>
     `;
 
+    const daysRemaining = differenceInDays(new Date(deadline), new Date());
+    const relativeTime = daysRemaining <= 0 ? 'Today or Overdue' : `in ${daysRemaining} day${daysRemaining > 1 ? 's' : ''}`;
+
     const info = await transporter.sendMail({
       from: `"InfluencerIQ" <${process.env.SMTP_USER}>`,
       to: userEmail,
-      subject: `⚠️ Reminder: [${brandName}] deal deadline in 3 days — InfluencerIQ`,
+      subject: `⚠️ Reminder: [${brandName}] deal deadline ${relativeTime} — InfluencerIQ`,
       html: htmlContent,
     });
 

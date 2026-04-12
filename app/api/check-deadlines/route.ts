@@ -16,7 +16,7 @@ export async function GET(req: Request) {
 
     const targetDate = format(addDays(new Date(), 3), 'yyyy-MM-dd');
     
-    // 1. Find all deals with deadline in 3 days that haven't had reminders sent
+    // 1. Find all deals with deadline on or before 3 days that haven't had reminders sent
     interface DealWithJoins {
       id: string;
       brand_name: string;
@@ -34,7 +34,7 @@ export async function GET(req: Request) {
         profiles:user_id (email, name),
         channels:channel_id (name)
       `)
-      .eq('deadline', targetDate)
+      .lte('deadline', targetDate)
       .eq('reminder_sent', false)
       .neq('status', 'paid');
 

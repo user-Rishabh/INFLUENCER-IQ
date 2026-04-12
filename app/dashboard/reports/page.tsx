@@ -74,6 +74,28 @@ export default function ReportsPage() {
     </div>
   );
 
+  const handleExport = () => {
+    const headers = ['Brand', 'Deliverable', 'Amount', 'Deadline', 'Status'];
+    const csvData = deals.map(d => [
+      d.brand_name,
+      d.deliverable,
+      d.amount,
+      format(new Date(d.deadline), 'yyyy-MM-dd'),
+      d.status
+    ]);
+    
+    const csvContent = [headers, ...csvData].map(e => e.join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    link.setAttribute("href", url);
+    link.setAttribute("download", `InfluencerIQ_Protocol_Export_${format(new Date(), 'yyyyMMdd')}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="space-y-12 pb-24 px-4 overflow-x-hidden">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
@@ -86,7 +108,10 @@ export default function ReportsPage() {
            </div>
           <h1 className="text-5xl font-serif font-black text-foreground tracking-tight leading-tight">Executive<br />Protocol Audit</h1>
         </div>
-        <button className="group relative flex items-center gap-3 px-10 py-5 bg-primary text-primary-foreground font-black rounded-2xl hover:opacity-90 transition-all shadow-2xl shadow-primary/30 text-[11px] uppercase tracking-widest overflow-hidden">
+        <button 
+          onClick={handleExport}
+          className="group relative flex items-center gap-3 px-10 py-5 bg-primary text-primary-foreground font-black rounded-2xl hover:opacity-90 transition-all shadow-2xl shadow-primary/30 text-[11px] uppercase tracking-widest overflow-hidden"
+        >
           <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 pointer-events-none" />
           <Download className="h-4 w-4" />
           Secure Protocol Export
