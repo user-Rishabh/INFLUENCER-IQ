@@ -18,6 +18,7 @@ export default function AddChannelModal({ isOpen, onClose, onSuccess }: AddChann
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
+    handle: '',
     platform: 'youtube' as 'youtube' | 'instagram' | 'twitter',
     color: '#D4AF37'
   });
@@ -63,9 +64,9 @@ export default function AddChannelModal({ isOpen, onClose, onSuccess }: AddChann
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-8">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/60 mb-3">Identity Handle</label>
+                <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/60 mb-2.5">Identity Handle</label>
                 <input 
                   required
                   type="text"
@@ -77,7 +78,19 @@ export default function AddChannelModal({ isOpen, onClose, onSuccess }: AddChann
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/60 mb-3">Vertical / Platform</label>
+                <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/60 mb-2.5">Market ID (Handle)</label>
+                <input 
+                  required
+                  type="text"
+                  value={formData.handle}
+                  onChange={e => setFormData(prev => ({ ...prev, handle: e.target.value }))}
+                  className="w-full px-6 py-4 bg-muted/40 border border-border/50 rounded-2xl text-foreground focus:outline-none focus:border-[#6366f1] transition-all placeholder:text-muted-foreground/30 font-bold"
+                  placeholder="@yourbrand"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/60 mb-2.5">Vertical / Platform</label>
                 <select 
                   value={formData.platform}
                   onChange={e => setFormData(prev => ({ ...prev, platform: e.target.value as 'youtube' | 'instagram' | 'twitter' }))}
@@ -90,7 +103,7 @@ export default function AddChannelModal({ isOpen, onClose, onSuccess }: AddChann
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/60 mb-3">Visual Protocol (Color)</label>
+                <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/60 mb-2.5">Visual Protocol (Color)</label>
                 <div className="flex gap-4 p-4 bg-muted/20 border border-border/30 rounded-2xl">
                   {COLORS.map(c => (
                     <button
@@ -98,7 +111,7 @@ export default function AddChannelModal({ isOpen, onClose, onSuccess }: AddChann
                       type="button"
                       onClick={() => setFormData(prev => ({ ...prev, color: c }))}
                       className={cn(
-                        "w-10 h-10 rounded-xl transition-all border-4",
+                        "w-8 h-8 rounded-xl transition-all border-4",
                         formData.color === c ? "border-[#6366f1] scale-110 shadow-lg" : "border-transparent opacity-50 hover:opacity-100"
                       )}
                       style={{ backgroundColor: c }}
@@ -110,7 +123,7 @@ export default function AddChannelModal({ isOpen, onClose, onSuccess }: AddChann
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-5 bg-[#6366f1] text-white font-black uppercase tracking-[0.2em] text-xs rounded-2xl hover:opacity-90 transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3 shadow-xl shadow-[#6366f1]/20 mt-4"
+                className="w-full py-5 bg-[#6366f1] text-white font-black uppercase tracking-[0.2em] text-xs rounded-2xl hover:opacity-90 transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3 shadow-xl shadow-[#6366f1]/20 mt-2"
               >
                 {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (
                   <>
