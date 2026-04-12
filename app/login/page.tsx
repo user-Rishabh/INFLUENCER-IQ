@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, CheckCircle2, Loader2, Play, Camera } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState('');
@@ -37,8 +37,8 @@ export default function LoginPage() {
 
       if (error) throw error;
       router.push('/dashboard');
-    } catch (err: any) {
-      setError(err.message || 'Invalid credentials');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Invalid credentials');
       setIsLoading(false);
     }
   };
@@ -57,8 +57,8 @@ export default function LoginPage() {
             });
             if (error) throw error;
             router.push('/dashboard');
-          } catch (err: any) {
-            setError(err.message);
+          } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : 'Login failed');
             setIsLoading(false);
           }
     }, 100);
@@ -161,7 +161,7 @@ export default function LoginPage() {
             </div>
 
             <p className="mt-10 text-center text-white/40 text-sm">
-              Don't have an account? <Link href="/signup" className="text-gold font-bold hover:underline">Sign Up</Link>
+              Don&apos;t have an account? <Link href="/signup" className="text-gold font-bold hover:underline">Sign Up</Link>
             </p>
           </motion.div>
         </div>
@@ -230,5 +230,13 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-luxury-black flex items-center justify-center text-gold">Loading...</div>}>
+      <LoginContent />
+    </Suspense>
   );
 }

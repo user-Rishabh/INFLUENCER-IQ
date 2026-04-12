@@ -62,8 +62,9 @@ export default function SignupPage() {
 
       if (error) throw error;
       router.push('/dashboard');
-    } catch (err: any) {
-      setError(err.message || 'Error creating account');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Error creating account';
+      setError(message);
       setIsLoading(false);
     }
   };

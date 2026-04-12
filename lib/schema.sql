@@ -1,6 +1,7 @@
 CREATE TABLE profiles (
   id UUID REFERENCES auth.users ON DELETE CASCADE,
   name TEXT,
+  email TEXT,
   avatar_url TEXT,
   updated_at TIMESTAMP WITH TIME ZONE,
   PRIMARY KEY (id)
@@ -13,7 +14,8 @@ CREATE TABLE channels (
   platform TEXT CHECK (platform IN ('youtube', 'instagram', 'twitter')),
   handle TEXT,
   color TEXT DEFAULT '#e8c870',
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  UNIQUE (user_id, handle)
 );
 
 CREATE TABLE deals (
@@ -42,8 +44,8 @@ CREATE POLICY "Users see own deals" ON deals FOR ALL USING (auth.uid() = user_id
 CREATE OR REPLACE FUNCTION handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO profiles (id, name, avatar_url)
-  VALUES (NEW.id, NEW.raw_user_meta_data->>'name', NEW.raw_user_meta_data->>'avatar_url');
+  INSERT INTO profiles (id, name, email, avatar_url)
+  VALUES (NEW.id, NEW.raw_user_meta_data->>'name', NEW.email, NEW.raw_user_meta_data->>'avatar_url');
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
