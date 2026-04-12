@@ -19,77 +19,61 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { signOut, getChannels } from '@/lib/supabase/actions';
+import { signOut } from '@/lib/supabase/actions';
 import { ThemeToggle } from '../theme-toggle';
 import AddDealModal from './AddDealModal';
 import AddChannelModal from './AddChannelModal';
+import { useChannel } from '@/lib/context/ChannelContext';
 
-interface Channel {
-  id: string;
-  name: string;
-  platform: string;
-  color: string;
-}
+const navItems = [
+  {
+    label: 'Dashboard',
+    items: [
+      { name: 'Board', href: '/dashboard/board', icon: LayoutDashboard },
+      { name: 'All Deals', href: '/dashboard/deals', icon: List },
+    ],
+  },
+  {
+    label: 'Manage',
+    items: [
+      { name: 'Calendar', href: '/dashboard/calendar', icon: Calendar },
+      { name: 'Earnings', href: '/dashboard/earnings', icon: TrendingUp },
+    ],
+  },
+  {
+    label: 'Analytics',
+    items: [
+      { name: 'Reports', href: '/dashboard/reports', icon: BarChart3 },
+    ],
+  },
+  {
+      label: 'System',
+      items: [
+          { name: 'Settings', href: '/dashboard/settings', icon: Settings }
+      ]
+  }
+];
 
-interface DashboardLayoutProps {
-  children: React.ReactNode;
-}
-
-export default function DashboardLayout({ children }: DashboardLayoutProps) {
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [channels, setChannels] = useState<Channel[]>([]);
-  const [selectedChannel, setSelectedChannel] = useState<Channel | null>(null);
   const [isChannelOpen, setIsChannelOpen] = useState(false);
   const [isAddDealOpen, setIsAddDealOpen] = useState(false);
   const [isAddChannelOpen, setIsAddChannelOpen] = useState(false);
-
-  useEffect(() => {
-    async function loadChannels() {
-      try {
-        const data = await getChannels();
-        setChannels(data);
-        if (data.length > 0 && !selectedChannel) {
-          setSelectedChannel(data[0]);
-        }
-      } catch (err) {
-        console.error('Failed to load channels', err);
-      }
-    }
-    loadChannels();
-  }, [selectedChannel]);
+  
+  const { channels, selectedChannel, setSelectedChannel, refreshChannels } = useChannel();
 
   const handleSignOut = async () => {
-    try {
-      await signOut();
-      router.push('/login');
-      router.refresh();
-    } catch (err) {
-      console.error('Sign out failed', err);
+    await signOut();
+    router.push('/login');
+  };
+
+  useEffect(() => {
+    // If no channel is selected but channels are available, select the first one
+    if (!selectedChannel && channels.length > 0) {
+      setSelectedChannel(channels[0]);
     }
-  };
-
-  const refreshData = () => {
-    router.refresh();
-    getChannels().then(setChannels);
-  };
-
-  const navItems = [
-    { label: 'Dashboard', items: [
-      { name: 'Board', icon: LayoutDashboard, href: '/dashboard/board' },
-      { name: 'All Deals', icon: List, href: '/dashboard/deals' },
-    ]},
-    { label: 'Manage', items: [
-      { name: 'Calendar', icon: Calendar, href: '/dashboard/calendar' },
-      { name: 'Earnings', icon: TrendingUp, href: '/dashboard/earnings' },
-    ]},
-    { label: 'Analytics', items: [
-      { name: 'Reports', icon: BarChart3, href: '/dashboard/reports' },
-    ]},
-    { label: 'System', items: [
-      { name: 'Settings', icon: Settings, href: '/dashboard/settings' },
-    ]},
-  ];
+  }, [channels, selectedChannel, setSelectedChannel]);
 
   return (
     <div className="flex min-h-screen bg-transparent text-foreground transition-colors duration-500">
@@ -185,7 +169,10 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                               setSelectedChannel(ch);
                               setIsChannelOpen(false);
                             }}
-                            className="w-full flex items-center gap-3.5 p-3 rounded-2xl hover:bg-white/10 dark:hover:bg-white/5 transition-all text-left group"
+                            className={cn(
+                                "w-full flex items-center gap-3.5 p-3 rounded-2xl transition-all text-left group",
+                                selectedChannel?.id === ch.id ? "bg-primary/10 border border-primary/20" : "hover:bg-white/10 dark:hover:bg-white/5"
+                            )}
                           >
                             <div className="w-10 h-10 rounded-xl flex items-center justify-center font-black shadow-lg group-hover:rotate-6 transition-all" style={{ backgroundColor: ch.color }}>
                               {ch.name.charAt(0)}
@@ -255,13 +242,13 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <AddDealModal 
           isOpen={isAddDealOpen} 
           onClose={() => setIsAddDealOpen(false)} 
-          onSuccess={refreshData}
+          onSuccess={refreshChannels}
         />
         
         <AddChannelModal 
           isOpen={isAddChannelOpen} 
           onClose={() => setIsAddChannelOpen(false)} 
-          onSuccess={refreshData}
+          onSuccess={refreshChannels}
         />
       </main>
     </div>

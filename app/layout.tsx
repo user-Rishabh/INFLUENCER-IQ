@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { BackgroundEffect } from "@/components/background-effect";
+import { ChannelProvider } from "@/lib/context/ChannelContext";
 
 export default function RootLayout({
   children,
@@ -37,8 +38,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <BackgroundEffect />
-          {children}
+          <ChannelProvider>
+            <BackgroundEffect />
+            {children}
+          </ChannelProvider>
         </ThemeProvider>
       </body>
     </html>
