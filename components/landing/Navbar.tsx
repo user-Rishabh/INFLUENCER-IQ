@@ -17,38 +17,38 @@ export function Navbar() {
 
   return (
     <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4",
-      isScrolled ? "bg-luxury-black/80 backdrop-blur-lg border-b border-white/10" : "bg-transparent"
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-8 py-6",
+      isScrolled ? "bg-background/40 backdrop-blur-xl border-b border-border/50 py-4" : "bg-transparent"
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link href="/" className="text-2xl font-serif font-bold text-white tracking-tight">
-          Influencer<span className="text-gold">IQ</span>
+        <Link href="/" className="text-2xl font-serif font-black text-foreground tracking-tighter">
+          Influencer<span className="text-primary italic">IQ</span>
         </Link>
         
-        <div className="hidden md:flex items-center gap-8">
-          {['Features', 'How it works', 'Demo'].map((item) => (
+        <div className="hidden md:flex items-center gap-10">
+          {['Features', 'Intelligence', 'Demo'].map((item) => (
             <Link 
               key={item} 
               href={`#${item.toLowerCase().replace(/\s+/g, '-')}`} 
-              className="text-sm font-medium text-white/70 hover:text-gold transition-colors"
+              className="text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground hover:text-primary transition-colors"
             >
               {item}
             </Link>
           ))}
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-6">
           <Link 
             href="/login" 
-            className="px-5 py-2 text-sm font-medium text-white hover:text-gold transition-colors"
+            className="text-xs font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
           >
-            Sign In
+            Terminal
           </Link>
           <Link 
             href="/signup" 
-            className="px-6 py-2.5 text-sm font-bold bg-gold text-luxury-black rounded-full hover:bg-gold-light transition-all transform hover:scale-105"
+            className="px-8 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-all shadow-xl shadow-primary/20"
           >
-            Get Started
+            Access Now
           </Link>
         </div>
       </div>

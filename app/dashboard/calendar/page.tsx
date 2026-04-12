@@ -5,7 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ChevronLeft, 
   ChevronRight, 
-  Info
+  Info,
+  Calendar as CalendarIcon
 } from 'lucide-react';
 import { 
   format, 
@@ -30,17 +31,18 @@ export default function CalendarPage() {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchDeals() {
-      try {
-        const data = await getDeals();
-        setDeals(data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setIsLoading(false);
-      }
+  async function fetchDeals() {
+    try {
+      const data = await getDeals();
+      setDeals(data);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsLoading(false);
     }
+  }
+
+  useEffect(() => {
     fetchDeals();
   }, []);
 
@@ -50,18 +52,26 @@ export default function CalendarPage() {
   const renderHeader = () => {
     return (
       <div className="flex items-center justify-between mb-8">
-        <div>
-          <h1 className="text-3xl font-serif font-black">{format(currentMonth, 'MMMM yyyy')}</h1>
-          <p className="text-xs text-white/40 uppercase tracking-widest mt-1">Delivery Schedule</p>
+        <div className="flex items-center gap-4">
+          <div className="p-3 bg-primary/10 rounded-2xl">
+            <CalendarIcon className="h-6 w-6 text-primary" />
+          </div>
+          <div>
+            <h1 className="text-3xl font-serif font-black tracking-tight">{format(currentMonth, 'MMMM yyyy')}</h1>
+            <p className="text-[10px] text-muted-foreground uppercase font-black tracking-[0.2em] mt-1">Delivery Management Protocol</p>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <button onClick={prevMonth} className="p-2 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all text-white/40 hover:text-white">
+        <div className="flex items-center gap-3">
+          <button onClick={prevMonth} className="p-3 bg-card border border-border rounded-xl hover:bg-muted transition-all text-muted-foreground hover:text-foreground shadow-sm active:scale-95">
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <button onClick={() => setCurrentMonth(new Date())} className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-[10px] font-black uppercase tracking-widest text-white/40 hover:text-white transition-all">
-            Today
+          <button 
+            onClick={() => setCurrentMonth(new Date())} 
+            className="px-6 py-3 bg-card border border-border rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground hover:bg-muted transition-all shadow-sm active:scale-95"
+          >
+            Present
           </button>
-          <button onClick={nextMonth} className="p-2 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all text-white/40 hover:text-white">
+          <button onClick={nextMonth} className="p-3 bg-card border border-border rounded-xl hover:bg-muted transition-all text-muted-foreground hover:text-foreground shadow-sm active:scale-95">
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
@@ -72,9 +82,9 @@ export default function CalendarPage() {
   const renderDays = () => {
     const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     return (
-      <div className="grid grid-cols-7 mb-4">
+      <div className="grid grid-cols-7 mb-4 px-2">
         {days.map(day => (
-          <div key={day} className="text-center text-[10px] font-black uppercase tracking-[0.2em] text-white/20">
+          <div key={day} className="text-center text-[10px] font-black uppercase tracking-[0.25em] text-muted-foreground/40">
             {day}
           </div>
         ))}
@@ -106,41 +116,46 @@ export default function CalendarPage() {
           <div
             key={day.toString()}
             className={cn(
-              "relative min-h-[140px] border border-white/5 p-3 transition-all cursor-pointer",
-              !isCurrentMonth ? "opacity-20" : "opacity-100",
-              isToday ? "bg-gold/5" : "hover:bg-white/[0.02]",
-              isSelected && "ring-2 ring-inset ring-gold/40 z-10"
+              "relative min-h-[140px] border border-border/40 p-3 transition-all cursor-pointer group",
+              !isCurrentMonth ? "bg-muted/10 opacity-30" : "bg-card/40 hover:bg-muted/30",
+              isToday && "bg-primary/5",
+              isSelected && "ring-2 ring-inset ring-primary/40 z-10"
             )}
             onClick={() => setSelectedDate(cloneDay)}
           >
-             {isToday && <div className="absolute top-0 left-0 w-full h-[2px] bg-gold" />}
+             {isToday && <div className="absolute top-0 left-0 w-full h-[3px] bg-primary shadow-[0_2px_10px_rgba(197,160,89,0.3)]" />}
              
-             <div className="flex justify-between items-start mb-2">
+             <div className="flex justify-between items-start mb-3">
                <span className={cn(
-                 "text-xs font-bold",
-                 isToday ? "text-gold" : isCurrentMonth ? "text-white/60" : "text-white/10"
+                 "text-xs font-black tracking-tighter",
+                 isToday ? "text-primary text-sm" : isCurrentMonth ? "text-foreground/80" : "text-muted-foreground/30"
                )}>
                  {formattedDate}
                </span>
+               {dayDeals.length > 0 && (
+                 <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+               )}
              </div>
 
-             <div className="space-y-1.5 h-[100px] overflow-hidden">
+             <div className="space-y-1.5 max-h-[100px] overflow-hidden">
                {dayDeals.map(deal => {
-                  const diff = differenceInDays(new Date(deal.deadline), new Date());
-                  const colorClass = deal.status === 'paid' ? 'bg-green-500/20 text-green-500' :
-                                    diff < 0 ? 'bg-red-500/20 text-red-500' :
-                                    diff <= 7 ? 'bg-amber-500/20 text-amber-500' : 'bg-gold/20 text-gold';
+                  const health = 80; // Placeholder or compute
+                  const colorClass = deal.status === 'paid' ? 'bg-green-500/10 text-green-600 border-green-500/20' :
+                                    deal.status === 'live' ? 'bg-purple-500/10 text-purple-600 border-purple-500/20' :
+                                    'bg-primary/10 text-primary border-primary/20';
                   
                   return (
-                    <div 
+                    <motion.div 
                       key={deal.id}
+                      initial={{ opacity: 0, x: -5 }}
+                      animate={{ opacity: 1, x: 0 }}
                       className={cn(
-                        "px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-wider truncate border border-white/5",
+                        "px-2 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-wider truncate border shadow-sm",
                         colorClass
                       )}
                     >
                       {deal.brand_name}
-                    </div>
+                    </motion.div>
                   );
                })}
              </div>
@@ -155,58 +170,83 @@ export default function CalendarPage() {
       );
       days = [];
     }
-    return <div className="bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl">{rows}</div>;
+    return <div className="bg-card border border-border rounded-[2.5rem] overflow-hidden shadow-2xl backdrop-blur-3xl">{rows}</div>;
   };
 
-  if (isLoading) return <div className="animate-pulse flex flex-col items-center justify-center min-h-[400px]">
-    <div className="h-64 w-full bg-white/5 rounded-3xl" />
-  </div>;
+  if (isLoading) return (
+    <div className="animate-pulse space-y-12">
+      <div className="h-20 w-1/3 bg-muted/20 rounded-3xl" />
+      <div className="h-[600px] w-full bg-muted/20 rounded-[2.5rem]" />
+    </div>
+  );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6 pb-20">
       {renderHeader()}
       {renderDays()}
       {renderCells()}
 
       <AnimatePresence>
         {selectedDate && (
+          <>
           <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="fixed bottom-8 left-1/2 transform -translate-x-1/2 w-full max-w-md bg-[#0d0f12] border border-white/10 rounded-3xl p-6 shadow-2xl z-50 backdrop-blur-2xl"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
+            onClick={() => setSelectedDate(null)}
+          />
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            className="fixed bottom-12 left-1/2 transform -translate-x-1/2 w-full max-w-lg bg-card border border-border rounded-[3rem] p-10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] z-50 backdrop-blur-3xl"
           >
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-serif font-bold text-white">{format(selectedDate, 'do MMMM')}</h3>
+            <div className="flex justify-between items-center mb-10">
+              <div>
+                <h3 className="text-3xl font-serif font-black text-foreground tracking-tight">{format(selectedDate, 'do MMMM')}</h3>
+                <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest mt-1">Daily Protocol Summary</p>
+              </div>
               <button 
                 onClick={() => setSelectedDate(null)}
-                className="text-white/20 hover:text-white text-xs font-black uppercase tracking-widest"
+                className="p-3 hover:bg-muted rounded-full transition-all text-muted-foreground hover:text-foreground"
               >
-                Close
+                <ChevronLeft className="h-6 w-6 rotate-[-45deg]" />
               </button>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-6">
                {deals.filter(d => isSameDay(new Date(d.deadline), selectedDate)).length > 0 ? (
                  deals.filter(d => isSameDay(new Date(d.deadline), selectedDate)).map(deal => (
-                   <div key={deal.id} className="p-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-between group hover:border-gold/30 transition-all">
-                     <div>
-                       <p className="font-serif font-bold text-white group-hover:text-gold transition-colors">{deal.brand_name}</p>
-                       <p className="text-xs text-white/40">{deal.deliverable}</p>
+                   <div key={deal.id} className="p-6 bg-muted/30 border border-border rounded-3xl flex items-center justify-between group hover:border-primary/40 transition-all shadow-sm">
+                     <div className="flex items-center gap-6">
+                        <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center font-black text-primary shadow-inner">
+                          {deal.brand_name.charAt(0)}
+                        </div>
+                        <div>
+                          <p className="font-serif font-black text-xl text-foreground group-hover:text-primary transition-colors">{deal.brand_name}</p>
+                          <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">{deal.deliverable}</p>
+                        </div>
                      </div>
                      <div className="text-right">
-                        <p className="font-serif font-bold text-gold">₹{(deal.amount / 1000).toFixed(0)}k</p>
-                        <p className="text-[10px] text-white/30 uppercase font-black">{deal.status}</p>
+                        <p className="font-serif font-black text-2xl text-primary">₹{(deal.amount / 1000).toFixed(0)}k</p>
+                        <span className="inline-block px-3 py-1 rounded-lg bg-primary/5 border border-primary/10 text-[9px] text-primary uppercase font-black tracking-widest mt-1">
+                          {deal.status}
+                        </span>
                      </div>
                    </div>
                  ))
                ) : (
-                 <div className="text-center py-6">
-                   <Info className="h-8 w-8 text-white/10 mx-auto mb-2" />
-                   <p className="text-sm text-white/40">No deliverables scheduled for this date.</p>
+                 <div className="text-center py-12 flex flex-col items-center">
+                   <div className="w-20 h-20 bg-muted/20 border border-dashed border-muted-foreground/30 rounded-full flex items-center justify-center mb-6">
+                      <Info className="h-10 w-10 text-muted-foreground/20" />
+                   </div>
+                   <p className="text-sm text-muted-foreground/60 font-medium">No deliverables scheduled for this date.</p>
                  </div>
                )}
             </div>
           </motion.div>
+          </>
         )}
       </AnimatePresence>
     </div>

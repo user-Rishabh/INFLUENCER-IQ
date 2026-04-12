@@ -2,15 +2,129 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #07080a;
-  --foreground: #ffffff;
+@layer base {
+  :root {
+    --background: 222 47% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 43 53% 54%; /* Gold */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 47% 90%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 222 47% 95%;
+    --muted-foreground: 222 47% 40%;
+    --accent: 222 47% 90%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 47% 90%;
+    --input: 222 47% 90%;
+    --ring: 222 47% 11%;
+    --radius: 1rem;
+    --sidebar: 222 47% 99%;
+  }
+
+  .dark {
+    --background: 222 84% 4.9%; /* Deepest Midnight */
+    --foreground: 210 40% 98%;
+    --card: 222 84% 6%; /* Deep Obsidian */
+    --card-foreground: 210 40% 98%;
+    --popover: 222 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 43 53% 54%; /* Premium Gold */
+    --primary-foreground: 222 84% 4.9%;
+    --secondary: 222 47% 11%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 47% 11%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 222 47% 11%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar: 222 84% 3.5%;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-md bg-white/70 dark:bg-black/40 border border-white/20 dark:border-white/5;
+  }
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font-family: var(--font-outfit), sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 10px;
+}
+
+/* Font Smoothing */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif {
+  font-family: var(--font-playfair);
+}
+
+.font-sans {
+  font-family: var(--font-outfit);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
+}
+
+.tracking-executive {
+  letter-spacing: 0.25em;
+}
+
+.glass-card {
+  background-color: hsl(var(--card) / 0.4);
+  @apply backdrop-blur-2xl border border-white/20 dark:border-white/5;
+}
+
+@layer base {
+  select {
+    color-scheme: light;
+  }
+  
+  .dark select {
+    color-scheme: dark;
+  }
+  
+  option {
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
+  }
 }
 
 @layer utilities {

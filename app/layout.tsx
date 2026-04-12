@@ -18,17 +18,28 @@ export const metadata: Metadata = {
   description: "The ultimate platform for influencers to manage deals, earnings, and growth.",
 };
 
+import { ThemeProvider } from "@/components/theme-provider";
+import { BackgroundEffect } from "@/components/background-effect";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${playfair.variable} ${outfit.variable} font-outfit antialiased`}
+        className={`${playfair.variable} ${outfit.variable} font-outfit antialiased bg-background text-foreground transition-colors duration-300`}
       >
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <BackgroundEffect />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
