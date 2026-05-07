@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm cream/off-white light mode */
+    --background: 30 30% 94%;        /* #F5F0EB cream */
+    --foreground: 230 35% 12%;       /* #1A1A2E deep navy */
+    --card: 30 25% 97%;              /* near-white card */
+    --card-foreground: 230 35% 12%;
+    --popover: 30 25% 97%;
+    --popover-foreground: 230 35% 12%;
+    --primary: 45 90% 61%;           /* #F5C842 gold */
+    --primary-foreground: 230 35% 10%;
+    --secondary: 30 20% 88%;
+    --secondary-foreground: 230 35% 12%;
+    --muted: 30 20% 90%;
+    --muted-foreground: 230 15% 40%;
+    --accent: 0 70% 63%;             /* #E85D5D soft red */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 63%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 15% 84%;
+    --input: 30 15% 84%;
+    --ring: 45 90% 61%;
+    --radius: 1rem;
+    --sidebar: 230 35% 12%;          /* #1A1A2E dark navy sidebar */
+    --sidebar-foreground: 30 20% 90%;
+  }
+
+  .dark {
+    --background: 230 35% 8%;
+    --foreground: 30 30% 92%;
+    --card: 230 30% 11%;
+    --card-foreground: 30 30% 92%;
+    --popover: 230 30% 11%;
+    --popover-foreground: 30 30% 92%;
+    --primary: 45 90% 61%;
+    --primary-foreground: 230 35% 10%;
+    --secondary: 230 25% 16%;
+    --secondary-foreground: 30 30% 92%;
+    --muted: 230 25% 16%;
+    --muted-foreground: 30 15% 55%;
+    --accent: 0 70% 63%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 230 20% 20%;
+    --input: 230 20% 20%;
+    --ring: 45 90% 61%;
+    --sidebar: 230 35% 6%;
+    --sidebar-foreground: 30 20% 85%;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-md bg-white/60 border border-white/30;
+  }
+  .card-warm {
+    @apply bg-white/80 backdrop-blur-sm border border-[#E8DDD0] rounded-2xl shadow-sm;
+  }
+}
+
+body {
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font-family: var(--font-outfit), sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* ─── CUSTOM SCROLLBAR ────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 10px;
+}
+
+/* ─── FONT SMOOTHING ──────────────────────────────── */
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+.font-serif { font-family: var(--font-playfair); }
+.font-sans  { font-family: var(--font-outfit); }
+
+h1, h2, h3, h4, h5, h6 { letter-spacing: -0.02em; }
+
+/* ─── ANIMATIONS ──────────────────────────────────── */
+
+/* Floating bob for hero card */
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+.animate-float { animation: float-bob 4s ease-in-out infinite; }
+
+/* Live badge pulse */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.4); }
+}
+.animate-live-dot { animation: live-pulse 1.4s ease-in-out infinite; }
+
+/* Gradient animated background */
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Slide in toast */
+@keyframes slide-in-right {
+  from { transform: translateX(120%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+.animate-slide-in { animation: slide-in-right 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+/* Count-up shimmer on number */
+@keyframes number-shine {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Sidebar glow pulse on hover */
+.sidebar-icon-hover {
+  transition: all 0.2s ease;
+}
+.sidebar-icon-hover:hover {
+  filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.7));
+  transform: scale(1.15);
+}
+
+/* ─── SELECT FIX ──────────────────────────────────── */
+@layer base {
+  select { color-scheme: light; }
+  .dark select { color-scheme: dark; }
+  option {
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
+
+/* ─── KANBAN DROP ZONE GLOW ───────────────────────── */
+.drop-zone-active {
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.6),
+              0 0 24px hsl(var(--primary) / 0.2);
+}
+
+/* ─── CARD STAGGER (CSS fallback for SSR) ─────────── */
+.stagger-1 { animation-delay: 80ms; }
+.stagger-2 { animation-delay: 160ms; }
+.stagger-3 { animation-delay: 240ms; }
+.stagger-4 { animation-delay: 320ms; }

@@ -1,0 +1,11 @@
+const lucide = require('lucide-react');
+console.log('ChevronDown:', !!lucide.ChevronDown);
+console.log('Mail:', !!lucide.Mail);
+console.log('Layers:', !!lucide.Layers);
+console.log('Layout:', !!lucide.Layout);
+console.log('Calendar:', !!lucide.Calendar);
+console.log('TrendingUp:', !!lucide.TrendingUp);
+console.log('Youtube:', !!lucide.Youtube);
+console.log('Instagram:', !!lucide.Instagram);
+console.log('Twitter:', !!lucide.Twitter);
+console.log('ChevronRight:', !!lucide.ChevronRight);
